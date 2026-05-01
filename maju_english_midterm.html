@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAJU — English Midterm Exam</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1410;
+    --ink-light: #3d3020;
+    --paper: #f5f0e8;
+    --paper-dark: #ede5d0;
+    --rule: #c8b89a;
+    --rule-dark: #8b7355;
+    --red: #8b1a1a;
+    --gold: #b8860b;
+    --answer-bg: #e8f5e9;
+    --answer-border: #2e7d32;
+    --answer-text: #1b5e20;
+    --extra-bg: #fff8e1;
+    --extra-border: #f9a825;
+    --extra-text: #4a3600;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #d4c9b0;
+    font-family: 'Source Sans 3', sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(139,115,85,0.15) 27px, rgba(139,115,85,0.15) 28px);
+  }
+
+  .exam-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--paper);
+    box-shadow: 0 4px 40px rgba(0,0,0,0.35), 0 1px 0 rgba(255,255,255,0.5) inset;
+    position: relative;
+  }
+
+  /* Decorative binding holes */
+  .exam-wrapper::before {
+    content: '';
+    position: absolute;
+    left: 52px;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: var(--red);
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  /* Header */
+  .exam-header {
+    border-bottom: 3px double var(--rule-dark);
+    padding: 2.5rem 3rem 1.5rem 4rem;
+    text-align: center;
+    position: relative;
+    background: linear-gradient(to bottom, #ede5d0, var(--paper));
+  }
+
+  .uni-emblem {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 1rem;
+    border: 3px solid var(--rule-dark);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'IM Fell English', serif;
+    font-size: 1.6rem;
+    color: var(--red);
+    background: var(--paper);
+    box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--rule-dark);
+  }
+
+  .uni-name {
+    font-family: 'IM Fell English', serif;
+    font-size: 1.05rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    margin-bottom: 0.2rem;
+  }
+
+  .dept-name {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rule-dark);
+    margin-bottom: 1.2rem;
+  }
+
+  .exam-title {
+    font-family: 'IM Fell English', serif;
+    font-size: 1.7rem;
+    color: var(--red);
+    margin-bottom: 0.3rem;
+    line-height: 1.2;
+  }
+
+  .exam-subtitle {
+    font-size: 0.9rem;
+    color: var(--ink-light);
+    font-style: italic;
+    margin-bottom: 1.4rem;
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid var(--rule-dark);
+    margin-top: 1rem;
+    font-size: 0.82rem;
+  }
+
+  .meta-cell {
+    padding: 0.5rem 0.8rem;
+    border-right: 1px solid var(--rule-dark);
+    text-align: center;
+  }
+
+  .meta-cell:last-child { border-right: none; }
+
+  .meta-cell strong {
+    display: block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--rule-dark);
+    margin-bottom: 0.15rem;
+  }
+
+  .meta-cell span {
+    font-family: 'Courier Prime', monospace;
+    font-weight: 700;
+    color: var(--red);
+    font-size: 0.95rem;
+  }
+
+  /* Instructions */
+  .instructions {
+    margin: 1.5rem 3rem 0 4rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--rule);
+    background: var(--paper-dark);
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+
+  .instructions h4 {
+    font-family: 'IM Fell English', serif;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+    color: var(--red);
+  }
+
+  .instructions ol {
+    padding-left: 1.2rem;
+    color: var(--ink-light);
+  }
+
+  .instructions li { margin-bottom: 0.2rem; }
+
+  /* Marks table */
+  .marks-table-wrap {
+    margin: 1.5rem 3rem 0 4rem;
+  }
+
+  .marks-table-wrap h4 {
+    font-family: 'IM Fell English', serif;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+    color: var(--red);
+  }
+
+  .marks-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    font-family: 'Courier Prime', monospace;
+  }
+
+  .marks-table th, .marks-table td {
+    border: 1px solid var(--rule-dark);
+    padding: 0.4rem 0.7rem;
+    text-align: center;
+  }
+
+  .marks-table th {
+    background: var(--paper-dark);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-family: 'Source Sans 3', sans-serif;
+    color: var(--ink-light);
+  }
+
+  .marks-table td.section-name { text-align: left; font-weight: 700; }
+
+  .marks-table tr:last-child td {
+    font-weight: 700;
+    background: var(--paper-dark);
+    color: var(--red);
+  }
+
+  /* Main content */
+  .exam-body {
+    padding: 2rem 3rem 3rem 4rem;
+  }
+
+  /* Section */
+  .section {
+    margin-bottom: 3rem;
+    position: relative;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    border-top: 3px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    padding: 0.6rem 0;
+    margin-bottom: 1.2rem;
+  }
+
+  .section-label {
+    font-family: 'IM Fell English', serif;
+    font-size: 1.1rem;
+    color: var(--red);
+    white-space: nowrap;
+  }
+
+  .section-title {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-light);
+    flex: 1;
+  }
+
+  .section-marks {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--red);
+    white-space: nowrap;
+    border: 1px solid var(--red);
+    padding: 0.1rem 0.5rem;
+  }
+
+  /* Passage box */
+  .passage-box {
+    border: 1px solid var(--rule);
+    padding: 1.2rem 1.4rem;
+    background: var(--paper-dark);
+    margin-bottom: 1.4rem;
+    font-size: 0.88rem;
+    line-height: 1.8;
+    position: relative;
+  }
+
+  .passage-box::before {
+    content: 'PASSAGE';
+    position: absolute;
+    top: -0.5rem;
+    left: 1rem;
+    background: var(--paper-dark);
+    padding: 0 0.4rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    font-weight: 700;
+    color: var(--rule-dark);
+    font-family: 'Source Sans 3', sans-serif;
+  }
+
+  .passage-box p { margin-bottom: 0.8rem; }
+  .passage-box p:last-child { margin-bottom: 0; }
+
+  /* Questions */
+  .q-intro {
+    font-size: 0.84rem;
+    font-style: italic;
+    color: var(--ink-light);
+    margin-bottom: 0.8rem;
+    padding-left: 0.2rem;
+    border-left: 3px solid var(--rule);
+    padding-left: 0.6rem;
+  }
+
+  .question-list {
+    counter-reset: q-counter;
+    list-style: none;
+  }
+
+  .question-item {
+    counter-increment: q-counter;
+    margin-bottom: 1.2rem;
+    position: relative;
+  }
+
+  .question-item::before {
+    content: 'Q' counter(q-counter) '.';
+    font-family: 'Courier Prime', monospace;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--red);
+    margin-right: 0.5rem;
+  }
+
+  .q-text {
+    display: inline;
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .q-marks {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.75rem;
+    color: var(--rule-dark);
+    margin-left: 0.4rem;
+    white-space: nowrap;
+  }
+
+  /* Sub-questions */
+  .sub-list {
+    list-style: none;
+    margin-top: 0.4rem;
+    margin-left: 1.8rem;
+    counter-reset: sub-counter;
+  }
+
+  .sub-item {
+    counter-increment: sub-counter;
+    margin-bottom: 0.4rem;
+    font-size: 0.86rem;
+    line-height: 1.6;
+    position: relative;
+    padding-left: 1.8rem;
+  }
+
+  .sub-item::before {
+    content: '(' counter(sub-counter, lower-alpha) ')';
+    position: absolute;
+    left: 0;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.8rem;
+    color: var(--ink-light);
+  }
+
+  /* Answer lines */
+  .answer-lines {
+    margin-top: 0.4rem;
+    margin-left: 1.8rem;
+  }
+
+  .answer-line {
+    border-bottom: 1px solid var(--rule);
+    height: 1.5rem;
+    margin-bottom: 0.15rem;
+    width: 100%;
+  }
+
+  /* Tense table */
+  .fill-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.83rem;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .fill-table th, .fill-table td {
+    border: 1px solid var(--rule-dark);
+    padding: 0.45rem 0.6rem;
+    vertical-align: top;
+  }
+
+  .fill-table th {
+    background: var(--paper-dark);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    color: var(--ink-light);
+    text-align: center;
+  }
+
+  .fill-table td:first-child { font-family: 'Courier Prime', monospace; font-size: 0.8rem; text-align: center; }
+
+  .blank { display: inline-block; border-bottom: 1px solid var(--ink); min-width: 5rem; }
+
+  /* Toggle button */
+  .toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.6rem;
+    font-size: 0.75rem;
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    background: none;
+    border: 1px solid var(--rule-dark);
+    color: var(--ink-light);
+    padding: 0.25rem 0.7rem;
+    transition: all 0.2s;
+    user-select: none;
+  }
+
+  .toggle-btn:hover {
+    background: var(--paper-dark);
+    border-color: var(--red);
+    color: var(--red);
+  }
+
+  .toggle-icon { transition: transform 0.25s; font-size: 0.7rem; }
+  .toggle-btn.open .toggle-icon { transform: rotate(90deg); }
+
+  /* Answer box */
+  .answer-box {
+    display: none;
+    margin-top: 0.5rem;
+    padding: 0.8rem 1rem;
+    background: var(--answer-bg);
+    border-left: 4px solid var(--answer-border);
+    font-size: 0.83rem;
+    line-height: 1.65;
+    color: var(--answer-text);
+    font-family: 'Source Sans 3', sans-serif;
+  }
+
+  .answer-box.visible { display: block; animation: slideIn 0.2s ease; }
+
+  .answer-box strong {
+    display: block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.3rem;
+    color: var(--answer-border);
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Extra question */
+  .extra-question {
+    margin-top: 1rem;
+    padding: 0.9rem 1.1rem;
+    background: var(--extra-bg);
+    border: 1px dashed var(--extra-border);
+    border-left: 4px solid var(--extra-border);
+    font-size: 0.85rem;
+  }
+
+  .extra-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: #c77800;
+    margin-bottom: 0.35rem;
+    font-family: 'Source Sans 3', sans-serif;
+  }
+
+  .extra-question .toggle-btn {
+    border-color: var(--extra-border);
+    color: #7a5800;
+  }
+
+  .extra-question .answer-box {
+    background: #fff3cd;
+    border-left-color: var(--extra-border);
+    color: var(--extra-text);
+  }
+
+  .extra-question .answer-box strong { color: #c77800; }
+
+  /* Tricky badge */
+  .tricky-badge {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--red);
+    color: #fff;
+    padding: 0.05rem 0.4rem;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+    font-family: 'Source Sans 3', sans-serif;
+  }
+
+  /* Divider */
+  .section-divider {
+    text-align: center;
+    color: var(--rule);
+    font-size: 1.1rem;
+    letter-spacing: 0.4rem;
+    margin: 2rem 0 0;
+  }
+
+  /* Answer Key Section */
+  .answer-key-header {
+    margin-top: 3rem;
+    border-top: 3px double var(--rule-dark);
+    padding-top: 1.5rem;
+  }
+
+  .answer-key-header h2 {
+    font-family: 'IM Fell English', serif;
+    font-size: 1.4rem;
+    color: var(--red);
+    text-align: center;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.3rem;
+  }
+
+  .answer-key-header p {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--rule-dark);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Show All button */
+  .show-all-wrap {
+    text-align: center;
+    margin: 1.5rem 0 0.5rem;
+  }
+
+  .show-all-btn {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    background: var(--red);
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1.5rem;
+    transition: background 0.2s;
+  }
+
+  .show-all-btn:hover { background: var(--ink); }
+
+  /* Footer */
+  .exam-footer {
+    text-align: center;
+    padding: 1rem 3rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.72rem;
+    color: var(--rule-dark);
+    font-style: italic;
+    letter-spacing: 0.05em;
+  }
+
+  /* Print */
+  @media print {
+    body { background: white; padding: 0; }
+    .exam-wrapper { box-shadow: none; max-width: 100%; }
+    .toggle-btn, .show-all-btn, .show-all-wrap { display: none; }
+    .answer-box { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="exam-wrapper">
+
+  <!-- HEADER -->
+  <div class="exam-header">
+    <div class="uni-emblem">M</div>
+    <div class="uni-name">Mohammed Ali Jinnah University</div>
+    <div class="dept-name">Department of Humanities &amp; Social Sciences</div>
+    <div class="exam-title">Mid-Term Examination</div>
+    <div class="exam-subtitle">ENG-101: English Language &amp; Composition — First Semester</div>
+
+    <div class="meta-grid">
+      <div class="meta-cell"><strong>Total Marks</strong><span>100</span></div>
+      <div class="meta-cell"><strong>Time Allowed</strong><span>2 Hours</span></div>
+      <div class="meta-cell"><strong>Date</strong><span>__________ 2025</span></div>
+    </div>
+    <div class="meta-grid" style="margin-top:-1px">
+      <div class="meta-cell"><strong>Student Name</strong><span style="font-size:0.75rem;color:var(--ink)">________________________________</span></div>
+      <div class="meta-cell"><strong>Roll No.</strong><span style="font-size:0.75rem;color:var(--ink)">____________</span></div>
+      <div class="meta-cell"><strong>Section</strong><span style="font-size:0.75rem;color:var(--ink)">____________</span></div>
+    </div>
+  </div>
+
+  <div class="instructions" style="margin-top:1.5rem">
+    <h4>General Instructions</h4>
+    <ol>
+      <li>Attempt <strong>all sections</strong>. All questions are compulsory unless stated otherwise.</li>
+      <li>Read each question carefully before answering. Marks are allocated beside each question.</li>
+      <li>Write answers in the space provided or on additional answer sheets as directed by the invigilator.</li>
+      <li>Mobile phones and electronic devices are strictly prohibited in the examination hall.</li>
+      <li>Use of correction fluid (Tipp-Ex) is not permitted; cross out mistakes neatly.</li>
+    </ol>
+  </div>
+
+  <div class="marks-table-wrap">
+    <h4>Marks Distribution</h4>
+    <table class="marks-table">
+      <tr>
+        <th>Section</th>
+        <th>Topic</th>
+        <th>Allocated Marks</th>
+        <th>Marks Obtained</th>
+      </tr>
+      <tr><td class="section-name">A</td><td>Reading Comprehension</td><td>20</td><td></td></tr>
+      <tr><td class="section-name">B</td><td>Summary Writing</td><td>15</td><td></td></tr>
+      <tr><td class="section-name">C</td><td>Tenses</td><td>20</td><td></td></tr>
+      <tr><td class="section-name">D</td><td>Active &amp; Passive Voice</td><td>25</td><td></td></tr>
+      <tr><td class="section-name">E</td><td>Modal Verbs</td><td>20</td><td></td></tr>
+      <tr><td colspan="2"><strong>TOTAL</strong></td><td><strong>100</strong></td><td></td></tr>
+    </table>
+  </div>
+
+  <!-- BODY -->
+  <div class="exam-body">
+
+    <!-- ───────────── SECTION A ───────────── -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-label">Section A</div>
+        <div class="section-title">Reading Comprehension</div>
+        <div class="section-marks">[20 Marks]</div>
+      </div>
+
+      <div class="passage-box">
+        <p><strong>The Digital Divide and Education in Developing Nations</strong></p>
+        <p>In an era defined by rapid technological advancement, access to digital tools has become as fundamental to education as textbooks and classrooms once were. Yet, for millions of students across the developing world, this access remains a distant dream. The phenomenon, widely referred to as the "digital divide," describes the growing gap between those who have reliable access to computers, smartphones, and the internet and those who do not — a gap that threatens to deepen existing social and economic inequalities.</p>
+        <p>Pakistan, like many developing nations, presents a stark illustration of this divide. While urban centres such as Karachi, Lahore, and Islamabad have witnessed a surge in internet penetration and smartphone ownership, rural regions continue to struggle with inconsistent electricity supply, let alone broadband connectivity. A student in a village in Balochistan may have access to a single shared textbook, while her counterpart in a metropolitan school studies with interactive whiteboards and high-speed internet. The educational trajectories of these two students, shaped largely by geography and socioeconomic status, are unlikely to converge unless deliberate policy intervention takes place.</p>
+        <p>Proponents of e-learning argue that digital education, when implemented thoughtfully, can democratise knowledge like no other tool before it. Open-source platforms, low-cost devices, and community Wi-Fi hubs have demonstrated genuine promise in bridging this gap in countries such as India, Rwanda, and Indonesia. However, critics caution that technology alone is insufficient. Without trained teachers who can integrate digital tools meaningfully into their pedagogy, and without local content developed in native languages, the promise of e-learning risks remaining just that — a promise.</p>
+        <p>Addressing the digital divide, therefore, demands a multi-pronged approach: investment in infrastructure, reform of teacher training programmes, development of localised digital content, and policies that ensure affordability of devices and data. Until these conditions are met, the classroom of the twenty-first century will remain inaccessible to those who need it most.</p>
+      </div>
+
+      <p class="q-intro">Answer the following questions based on the passage above. Write your answers in complete sentences where applicable.</p>
+
+      <ol class="question-list">
+
+        <li class="question-item">
+          <span class="q-text">What is the central idea of the passage? State it in one or two sentences in your own words.</span>
+          <span class="q-marks">[2]</span>
+          <div class="answer-lines"><div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div></div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Answer</button>
+          <div class="answer-box">
+            <strong>Model Answer</strong>
+            The passage argues that the digital divide — the unequal access to technology and the internet — is widening educational inequality in developing countries like Pakistan, and that overcoming it requires not just technology but also infrastructure, trained teachers, local content, and supportive policies.
+          </div>
+        </li>
+
+        <li class="question-item">
+          <span class="q-text">How does the author contrast the educational experiences of students in urban and rural areas of Pakistan?</span>
+          <span class="q-marks">[3]</span>
+          <div class="answer-lines"><div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div></div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Answer</button>
+          <div class="answer-box">
+            <strong>Model Answer</strong>
+            Urban students in cities like Karachi enjoy internet access and modern tools such as interactive whiteboards, while rural students — for example, in Balochistan — lack basic necessities like consistent electricity and may share a single textbook. The author uses this contrast to highlight how geography and socioeconomic status determine educational opportunity.
+          </div>
+        </li>
+
+        <li class="question-item">
+          <span class="q-text">According to the passage, what conditions must be met before e-learning can truly succeed in bridging the digital divide?</span>
+          <span class="q-marks">[3]</span>
+          <div class="answer-lines"><div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div></div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Answer</button>
+          <div class="answer-box">
+            <strong>Model Answer</strong>
+            The passage states that e-learning requires: (1) infrastructure investment, (2) trained teachers who can integrate technology meaningfully, (3) localised digital content in native languages, and (4) affordable devices and data plans. Technology alone, without these elements, is insufficient.
+          </div>
+        </li>
+
+        <li class="question-item">
+          <span class="q-text">What does the word <em>"pedagogy"</em> (paragraph 3) most likely mean as used in the passage?</span>
+          <span class="q-marks">[1]</span>
+          <ul class="sub-list">
+            <li class="sub-item">a) School administration</li>
+            <li class="sub-item">b) The method and practice of teaching</li>
+            <li class="sub-item">c) Digital technology</li>
+            <li class="sub-item">d) Government policy</li>
+          </ul>
+          <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Answer</button>
+          <div class="answer-box">
+            <strong>Answer</strong>
+            (b) The method and practice of teaching. <em>Pedagogy</em> refers to the art and science of teaching — how educators plan, deliver, and adapt instruction.
+          </div>
+        </li>
+
+        <li class="question-item">
+          <span class="q-text">What does the phrase <em>"democratise knowledge"</em> (paragraph 3) mean? Do you agree that technology can achieve this? Justify your answer in 2–3 sentences.</span>
+          <span class="q-marks">[3]</span>
+          <div class="answer-lines"><div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div></div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Answer</button>
+          <div class="answer-box">
+            <strong>Model Answer</strong>
+            "Democratise knowledge" means making learning accessible to all people regardless of their background, wealth, or location — breaking down the privilege that has historically restricted high-quality education. Students may agree or disagree; a valid answer should acknowledge both the potential (free platforms, global reach) and the limitations (infrastructure gaps, language barriers, lack of trained teachers) discussed in the passage.
+          </div>
+        </li>
+
+        <li class="question-item">
+          <span class="q-text">Identify the tone of the passage. Choose from the options and briefly explain your choice.</span>
+          <span class="q-marks">[2]</span>
+          <ul class="sub-list">
+            <li class="sub-item">a) Optimistic and celebratory</li>
+            <li class="sub-item">b) Analytical and cautiously hopeful</li>
+            <li class="sub-item">c) Pessimistic and despairing</li>
+            <li class="sub-item">d) Satirical and humorous</li>
+          </ul>
+          <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Answer</button>
+          <div class="answer-box">
+            <strong>Answer</strong>
+            (b) Analytical and cautiously hopeful. The author objectively examines the problem, acknowledges both the promise of e-learning and its limitations, and concludes with a constructive call to action rather than despair or uncritical optimism.
+          </div>
+        </li>
+
+        <li class="question-item">
+          <span class="q-text">Infer the meaning: Why does the author say that the classroom of the twenty-first century "will remain inaccessible to those who need it most"? Who are "those who need it most"?</span>
+          <span class="q-marks">[3]</span>
+          <div class="answer-lines"><div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div></div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Answer</button>
+          <div class="answer-box">
+            <strong>Model Answer</strong>
+            "Those who need it most" refers to students in rural, underprivileged, or marginalised communities who already lack quality education and would benefit the most from technology-enabled learning. The author implies that without deliberate policy action, the digital revolution in education will only benefit those already advantaged — those in cities with infrastructure and resources — leaving the most vulnerable further behind.
+          </div>
+        </li>
+
+        <!-- TRICKY -->
+        <li class="question-item">
+          <span class="q-text">The author mentions India, Rwanda, and Indonesia as examples. <span class="tricky-badge">★ Tricky</span> What rhetorical purpose do these examples serve? Could their inclusion be considered a limitation of the argument?</span>
+          <span class="q-marks">[3]</span>
+          <div class="answer-lines"><div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div></div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Answer</button>
+          <div class="answer-box">
+            <strong>Model Answer</strong>
+            The examples serve to demonstrate that bridging the digital divide is achievable — they provide credibility and counter the view that the problem is insurmountable. However, their inclusion could be a limitation: these are very different countries with different political, cultural, and economic contexts than Pakistan. Without specifying what conditions made those initiatives successful, the comparison risks being superficial. A strong student response acknowledges that examples strengthen the argument rhetorically while questioning their transferability.
+          </div>
+        </li>
+
+      </ol>
+
+      <!-- Extra Q — Section A -->
+      <div class="extra-question">
+        <div class="extra-label">★ Additional Question (Suggested)</div>
+        <p style="font-size:0.86rem;line-height:1.6;margin-bottom:0.5rem;"><strong>Q(Extra).</strong> Write a paragraph of 5–6 sentences expressing your personal response to the issue raised in the passage. Use evidence from the passage and your own experience to support your view.</p>
+        <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Guideline</button>
+        <div class="answer-box">
+          <strong>Marking Guideline</strong>
+          Award marks for: (a) clear personal stance, (b) at least one reference to the passage, (c) at least one personal example or observation, (d) grammatical accuracy and cohesion. This tests critical thinking and personal voice — abilities that go beyond passive comprehension.
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider">— ✦ —</div>
+
+    <!-- ───────────── SECTION B ───────────── -->
+    <div class="section" style="margin-top:2rem">
+      <div class="section-header">
+        <div class="section-label">Section B</div>
+        <div class="section-title">Summary Writing</div>
+        <div class="section-marks">[15 Marks]</div>
+      </div>
+
+      <div class="passage-box">
+        <p>Social media platforms have fundamentally altered the way human beings communicate, consume information, and construct identity. What began as simple networking tools — platforms to reconnect with old friends or share photographs — have evolved into enormously complex ecosystems that influence political opinion, consumer behaviour, mental health, and even international relations. Today, a teenager in Karachi, a politician in Washington, and a farmer in rural Kenya can all participate in the same conversation in real time — a phenomenon that would have seemed like science fiction merely two decades ago.</p>
+        <p>Yet the benefits of this hyper-connectivity come at a significant cost. Researchers have documented alarming correlations between heavy social media use and increased rates of anxiety, depression, and social isolation, particularly among adolescents. The design of these platforms, driven by algorithms optimised for maximum engagement rather than user wellbeing, exploits psychological vulnerabilities — feeding users content that provokes strong emotional reactions, regardless of its accuracy or social impact. Misinformation, once confined to fringe groups, now travels faster than verified news, with potentially catastrophic consequences for public health, democracy, and social cohesion.</p>
+        <p>There is, therefore, an urgent need for a more thoughtful and regulated approach to social media. Governments, technology companies, civil society organisations, and individual users must all play a role. Legislation that holds platforms accountable for the content they amplify, digital literacy programmes that teach critical thinking and media evaluation, and cultural shifts that value quality of connection over quantity of followers — all are necessary components of a healthier digital society. The question is no longer whether social media is powerful. The question is who controls that power, and to what ends.</p>
+      </div>
+
+      <ol class="question-list">
+        <li class="question-item">
+          <span class="q-text">Give a suitable title to the passage above.</span>
+          <span class="q-marks">[2]</span>
+          <div class="answer-lines"><div class="answer-line"></div></div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Answer</button>
+          <div class="answer-box">
+            <strong>Suggested Titles</strong>
+            "Social Media: Power, Promise, and Peril" / "The Double-Edged Sword of Social Media" / "Rethinking Our Digital Lives" / "Who Controls the Algorithm?" — Any title that captures both the benefits and dangers of social media, and the call for regulation, is acceptable.
+          </div>
+        </li>
+
+        <li class="question-item">
+          <span class="q-text">Write a precise summary of the passage in approximately <strong>90–100 words</strong> (approximately one-third of the original length). Your summary must include the main idea and key supporting points. Use your own words as far as possible.</span>
+          <span class="q-marks">[13]</span>
+          <div class="answer-lines">
+            <div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div>
+          </div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Model Summary</button>
+          <div class="answer-box">
+            <strong>Model Summary (~95 words)</strong>
+            Social media has transformed global communication, enabling real-time interaction across continents. However, this connectivity carries serious consequences: studies link heavy social media use to rising anxiety and depression, especially among young people. Platforms designed for engagement rather than wellbeing spread misinformation rapidly, threatening democracy and public health. Addressing these problems requires coordinated action — governments must legislate platform accountability, schools must teach digital literacy, and society must prioritise meaningful connection over mere popularity. Ultimately, the challenge is not whether social media holds power, but ensuring that power is directed responsibly.
+          </div>
+        </li>
+      </ol>
+
+      <!-- Extra Q — Section B -->
+      <div class="extra-question">
+        <div class="extra-label">★ Additional Question (Suggested)</div>
+        <p style="font-size:0.86rem;line-height:1.6;margin-bottom:0.5rem;"><strong>Q(Extra).</strong> After writing your summary, identify which sentence in your summary is the topic sentence (main idea). Underline it and write a short justification for your choice.</p>
+        <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Guideline</button>
+        <div class="answer-box">
+          <strong>Purpose</strong>
+          This extra task assesses whether students understand the structural function of a topic sentence in academic writing — a skill that directly supports their own essay writing. It trains meta-awareness of composition rather than just summarisation.
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider">— ✦ —</div>
+
+    <!-- ───────────── SECTION C ───────────── -->
+    <div class="section" style="margin-top:2rem">
+      <div class="section-header">
+        <div class="section-label">Section C</div>
+        <div class="section-title">Tenses</div>
+        <div class="section-marks">[20 Marks]</div>
+      </div>
+
+      <!-- Part I -->
+      <p style="font-size:0.85rem;font-weight:700;margin-bottom:0.5rem;">Part I — Fill in the Blanks <span style="font-weight:400;color:var(--rule-dark);font-size:0.8rem;">[10 marks — 1 mark each]</span></p>
+      <p class="q-intro">Fill in each blank with the correct form of the verb given in brackets. Do not write anything other than the correct verb form.</p>
+
+      <table class="fill-table">
+        <tr><th>#</th><th>Sentence</th><th>Your Answer</th></tr>
+        <tr>
+          <td>1.</td>
+          <td>By the time the professor arrived, the students <span class="blank"></span> (submit) their assignments.</td>
+          <td style="min-width:8rem"></td>
+        </tr>
+        <tr>
+          <td>2.</td>
+          <td>She <span class="blank"></span> (work) on her thesis for six months when her laptop crashed.</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>3.</td>
+          <td>If it <span class="blank"></span> (rain) tomorrow, the university sports day will be cancelled.</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>4.</td>
+          <td>The government <span class="blank"></span> (announce) three new digital literacy programmes since last year.</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>5.</td>
+          <td>Every morning, Hamza <span class="blank"></span> (review) his notes before lectures begin.</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>6.</td>
+          <td>By 2030, scientists predict that renewable energy <span class="blank"></span> (replace) most fossil fuels globally.</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>7.</td>
+          <td>The delegation <span class="blank"></span> (arrive) at the airport when the press conference started.</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>8.</td>
+          <td>She <span class="blank"></span> (not finish) the report yet, although it was due this morning.</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>9.</td>
+          <td>Look! The children <span class="blank"></span> (play) in the courtyard right now.</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>10.</td>
+          <td>The novel <span class="blank"></span> (win) three literary awards before it was adapted into a film. <span class="tricky-badge">★</span></td>
+          <td></td>
+        </tr>
+      </table>
+
+      <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show All Answers — Part I</button>
+      <div class="answer-box">
+        <strong>Answer Key — Part I</strong>
+        1. had submitted &nbsp;|&nbsp; 2. had been working &nbsp;|&nbsp; 3. rains &nbsp;|&nbsp; 4. has announced &nbsp;|&nbsp; 5. reviews &nbsp;|&nbsp; 6. will have replaced &nbsp;|&nbsp; 7. was arriving / had arrived &nbsp;|&nbsp; 8. has not finished &nbsp;|&nbsp; 9. are playing &nbsp;|&nbsp; 10. had won
+        <br><br><em>Note on Q10 (Tricky): Students often confuse "won" (simple past) with "had won" (past perfect). Since the winning preceded the film adaptation, past perfect is required.</em>
+      </div>
+
+      <!-- Part II -->
+      <p style="font-size:0.85rem;font-weight:700;margin:1.5rem 0 0.5rem;">Part II — Error Correction <span style="font-weight:400;color:var(--rule-dark);font-size:0.8rem;">[6 marks — 1.5 marks each]</span></p>
+      <p class="q-intro">Each sentence below contains <em>one tense error</em>. Identify the error and rewrite the corrected sentence on the line provided.</p>
+
+      <ol class="question-list">
+        <li class="question-item">
+          <span class="q-text">She has submitted the report before the deadline yesterday.</span>
+          <div class="answer-lines"><div class="answer-line"></div></div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Answer</button>
+          <div class="answer-box">
+            <strong>Correction</strong>
+            She <u>submitted</u> the report before the deadline yesterday. (Simple past required — "yesterday" specifies a definite past time, which is incompatible with present perfect.)
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-text">We are studying for three hours when the power went out.</span>
+          <div class="answer-lines"><div class="answer-line"></div></div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Answer</button>
+          <div class="answer-box">
+            <strong>Correction</strong>
+            We <u>had been studying</u> for three hours when the power went out. (Past perfect continuous — indicates an ongoing action interrupted in the past.)
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-text">By next June, she completes her undergraduate degree.</span>
+          <div class="answer-lines"><div class="answer-line"></div></div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Answer</button>
+          <div class="answer-box">
+            <strong>Correction</strong>
+            By next June, she <u>will have completed</u> her undergraduate degree. (Future perfect — "By next June" requires the future perfect to indicate completion before a future point.)
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-text">The committee decided their verdict before all the evidence was presenting. <span class="tricky-badge">★</span></span>
+          <div class="answer-lines"><div class="answer-line"></div></div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Answer</button>
+          <div class="answer-box">
+            <strong>Correction</strong>
+            The committee had decided their verdict before all the evidence was <u>presented</u>. (Two errors possible to identify: "decided" should be "had decided" for sequence, AND "presenting" should be passive "presented." A good answer identifies at least one. Full marks for identifying both.)
+          </div>
+        </li>
+      </ol>
+
+      <!-- Part III -->
+      <p style="font-size:0.85rem;font-weight:700;margin:1.5rem 0 0.5rem;">Part III — Sentence Transformation <span style="font-weight:400;color:var(--rule-dark);font-size:0.8rem;">[4 marks — 2 marks each]</span></p>
+      <p class="q-intro">Transform each sentence as instructed in brackets without changing the meaning.</p>
+
+      <ol class="question-list">
+        <li class="question-item">
+          <span class="q-text">"I have been living in Karachi for ten years." → Rewrite using the Past Perfect Continuous to indicate the situation at the time the speaker moved away.</span>
+          <div class="answer-lines"><div class="answer-line"></div></div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Answer</button>
+          <div class="answer-box">
+            <strong>Model Answer</strong>
+            She/He <u>had been living</u> in Karachi for ten years before she/he moved away.
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-text">"The scientist will complete the experiment tomorrow." → Rewrite to show the experiment will be complete by a specific future time.</span>
+          <div class="answer-lines"><div class="answer-line"></div></div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Answer</button>
+          <div class="answer-box">
+            <strong>Model Answer</strong>
+            The scientist <u>will have completed</u> the experiment by tomorrow. (Future Perfect)
+          </div>
+        </li>
+      </ol>
+
+      <!-- Extra Q — Section C -->
+      <div class="extra-question">
+        <div class="extra-label">★ Additional Question (Suggested)</div>
+        <p style="font-size:0.86rem;line-height:1.6;margin-bottom:0.5rem;"><strong>Q(Extra).</strong> In three sentences, describe your daily university routine using three different tenses: Simple Present, Present Perfect, and Future Simple. Label each sentence with the tense used.</p>
+        <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Guideline</button>
+        <div class="answer-box">
+          <strong>Marking Guideline</strong>
+          Award 1 mark per correct tense usage (3 marks total). The content is secondary — assess tense accuracy and whether the student labels correctly. This tests contextual tense application rather than rote recall of rules.
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider">— ✦ —</div>
+
+    <!-- ───────────── SECTION D ───────────── -->
+    <div class="section" style="margin-top:2rem">
+      <div class="section-header">
+        <div class="section-label">Section D</div>
+        <div class="section-title">Active &amp; Passive Voice</div>
+        <div class="section-marks">[25 Marks]</div>
+      </div>
+
+      <!-- Part I -->
+      <p style="font-size:0.85rem;font-weight:700;margin-bottom:0.5rem;">Part I — Active to Passive <span style="font-weight:400;color:var(--rule-dark);font-size:0.8rem;">[12 marks — 2 marks each]</span></p>
+      <p class="q-intro">Rewrite each sentence in the <strong>Passive Voice</strong>. Make all necessary grammatical changes.</p>
+
+      <ol class="question-list">
+        <li class="question-item">
+          <span class="q-text">The university authorities have suspended three students for academic dishonesty.</span>
+          <div class="answer-lines"><div class="answer-line"></div></div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Answer</button>
+          <div class="answer-box">
+            <strong>Answer</strong>
+            Three students have been suspended by the university authorities for academic dishonesty.
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-text">The research team was analysing the data when the system crashed.</span>
+          <div class="answer-lines"><div class="answer-line"></div></div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Answer</button>
+          <div class="answer-box">
+            <strong>Answer</strong>
+            The data was being analysed by the research team when the system crashed.
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-text">They will announce the examination results next Monday.</span>
+          <div class="answer-lines"><div class="answer-line"></div></div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Answer</button>
+          <div class="answer-box">
+            <strong>Answer</strong>
+            The examination results will be announced (by them) next Monday.
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-text">The committee had already reviewed the proposal before the board meeting.</span>
+          <div class="answer-lines"><div class="answer-line"></div></div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Answer</button>
+          <div class="answer-box">
+            <strong>Answer</strong>
+            The proposal had already been reviewed by the committee before the board meeting.
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-text">Someone must inform the parents immediately.</span>
+          <div class="answer-lines"><div class="answer-line"></div></div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Answer</button>
+          <div class="answer-box">
+            <strong>Answer</strong>
+            The parents must be informed immediately. (Note: "by someone" is omitted as the agent is indefinite and adds no value.)
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-text">Nobody has ever climbed that mountain in winter. <span class="tricky-badge">★</span></span>
+          <div class="answer-lines"><div class="answer-line"></div></div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Answer</button>
+          <div class="answer-box">
+            <strong>Answer</strong>
+            That mountain has never been climbed (by anyone) in winter. <em>Note: "Nobody" → "by anyone" (not "by nobody"); this is a common error. The negative is expressed through "never," not in the agent.</em>
+          </div>
+        </li>
+      </ol>
+
+      <!-- Part II -->
+      <p style="font-size:0.85rem;font-weight:700;margin:1.5rem 0 0.5rem;">Part II — Passive to Active <span style="font-weight:400;color:var(--rule-dark);font-size:0.8rem;">[8 marks — 2 marks each]</span></p>
+      <p class="q-intro">Rewrite each sentence in the <strong>Active Voice</strong>. If no agent is given, use a suitable general subject such as "someone," "they," or "people."</p>
+
+      <ol class="question-list">
+        <li class="question-item">
+          <span class="q-text">The new library wing was inaugurated by the Vice Chancellor last semester.</span>
+          <div class="answer-lines"><div class="answer-line"></div></div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Answer</button>
+          <div class="answer-box">
+            <strong>Answer</strong>
+            The Vice Chancellor inaugurated the new library wing last semester.
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-text">All mobile phones are required to be switched off during examinations.</span>
+          <div class="answer-lines"><div class="answer-line"></div></div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Answer</button>
+          <div class="answer-box">
+            <strong>Answer</strong>
+            Students are required to switch off all mobile phones during examinations. / The rules require all mobile phones to be switched off during examinations.
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-text">The email had been sent to the wrong department by the time the error was noticed.</span>
+          <div class="answer-lines"><div class="answer-line"></div></div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Answer</button>
+          <div class="answer-box">
+            <strong>Answer</strong>
+            Someone had sent the email to the wrong department by the time the error was noticed.
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-text">It is believed that excessive screen time impairs cognitive development in children. <span class="tricky-badge">★</span></span>
+          <div class="answer-lines"><div class="answer-line"></div></div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Answer</button>
+          <div class="answer-box">
+            <strong>Answer</strong>
+            People / Researchers believe that excessive screen time impairs cognitive development in children. <em>Note: The impersonal "It is believed that..." construction is a formal passive. Students must recognise it and convert correctly.</em>
+          </div>
+        </li>
+      </ol>
+
+      <!-- Part III -->
+      <p style="font-size:0.85rem;font-weight:700;margin:1.5rem 0 0.5rem;">Part III — Contextual Question <span style="font-weight:400;color:var(--rule-dark);font-size:0.8rem;">[5 marks]</span></p>
+      <ol class="question-list">
+        <li class="question-item">
+          <span class="q-text">A news article typically favours the passive voice. Write a brief news headline (1 sentence) and its opening sentence (2–3 sentences) using appropriate passive constructions about a fictional university event. Then explain in one sentence <em>why</em> passive voice is preferred in news writing.</span>
+          <span class="q-marks">[5]</span>
+          <div class="answer-lines"><div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div></div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Answer</button>
+          <div class="answer-box">
+            <strong>Model Answer</strong>
+            <em>Headline:</em> "Three Students Awarded National Research Scholarships"<br>
+            <em>Opening:</em> Three undergraduate students from MAJU have been selected for the National Research Excellence Scholarship. The awards were presented at a ceremony held on the university campus. A fund of Rs. 500,000 has been allocated to each recipient for a one-year research project.<br>
+            <em>Why passive?</em> Passive voice is preferred in news writing because it foregrounds the event or recipient (what happened / who was affected) rather than the agent, creating an objective, formal tone.
+          </div>
+        </li>
+      </ol>
+
+      <!-- Extra Q — Section D -->
+      <div class="extra-question">
+        <div class="extra-label">★ Additional Question (Suggested)</div>
+        <p style="font-size:0.86rem;line-height:1.6;margin-bottom:0.5rem;"><strong>Q(Extra).</strong> Some sentences cannot be converted into passive voice. Give two examples of such sentences from everyday life and explain, in one sentence each, <em>why</em> they cannot be passivised.</p>
+        <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Guideline</button>
+        <div class="answer-box">
+          <strong>Guideline / Model Answers</strong>
+          Intransitive verbs cannot form passive constructions. Examples: (1) "She arrived late." — No object; nothing to become the subject of a passive sentence. (2) "The sun rose at 5 AM." — Intransitive; "rose" has no direct object. This question targets conceptual understanding of the passive voice beyond mechanical sentence conversion.
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider">— ✦ —</div>
+
+    <!-- ───────────── SECTION E ───────────── -->
+    <div class="section" style="margin-top:2rem">
+      <div class="section-header">
+        <div class="section-label">Section E</div>
+        <div class="section-title">Modal Verbs</div>
+        <div class="section-marks">[20 Marks]</div>
+      </div>
+
+      <!-- Part I -->
+      <p style="font-size:0.85rem;font-weight:700;margin-bottom:0.5rem;">Part I — Fill in the Blanks <span style="font-weight:400;color:var(--rule-dark);font-size:0.8rem;">[10 marks — 1 mark each]</span></p>
+      <p class="q-intro">Choose the most appropriate modal verb from the box below and fill in each blank. Each modal may be used <em>more than once</em> if necessary.</p>
+      <div style="border:1px dashed var(--rule-dark);padding:0.5rem 1rem;margin-bottom:1rem;font-family:'Courier Prime',monospace;font-size:0.82rem;background:var(--paper-dark);">
+        <strong>Modal Box:</strong> &nbsp; can &nbsp;|&nbsp; could &nbsp;|&nbsp; may &nbsp;|&nbsp; might &nbsp;|&nbsp; must &nbsp;|&nbsp; should &nbsp;|&nbsp; would &nbsp;|&nbsp; ought to &nbsp;|&nbsp; need not &nbsp;|&nbsp; shall
+      </div>
+
+      <table class="fill-table">
+        <tr><th>#</th><th>Sentence</th><th>Your Answer</th></tr>
+        <tr><td>1.</td><td>You <span class="blank"></span> submit your assignment by Friday, or you will receive a zero. (obligation)</td><td></td></tr>
+        <tr><td>2.</td><td>She <span class="blank"></span> speak four languages fluently — it's an impressive skill. (ability)</td><td></td></tr>
+        <tr><td>3.</td><td>It <span class="blank"></span> rain later; the sky is looking quite overcast. (possibility — not certain)</td><td></td></tr>
+        <tr><td>4.</td><td><span class="blank"></span> I use your notes for the seminar tomorrow? (formal request/permission)</td><td></td></tr>
+        <tr><td>5.</td><td>Students <span class="blank"></span> bring extra stationery — it is already provided. (unnecessary)</td><td></td></tr>
+        <tr><td>6.</td><td>You <span class="blank"></span> drink and drive; it is dangerous and illegal. (strong prohibition)</td><td></td></tr>
+        <tr><td>7.</td><td>When I was a child, I <span class="blank"></span> swim across the river easily. (past ability)</td><td></td></tr>
+        <tr><td>8.</td><td>If I had known earlier, I <span class="blank"></span> have helped you with the presentation. (conditional — past)</td><td></td></tr>
+        <tr><td>9.</td><td>You <span class="blank"></span> reconsider your decision — there may be consequences you haven't anticipated. (advice)</td><td></td></tr>
+        <tr><td>10.</td><td>He <span class="blank"></span> have left his keys in the office; they are not in his bag. <span class="tricky-badge">★</span> (deduction — past)</td><td></td></tr>
+      </table>
+
+      <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show All Answers — Part I</button>
+      <div class="answer-box">
+        <strong>Answer Key — Part I</strong>
+        1. must &nbsp;|&nbsp; 2. can &nbsp;|&nbsp; 3. might / may &nbsp;|&nbsp; 4. May / Could / Shall &nbsp;|&nbsp; 5. need not &nbsp;|&nbsp; 6. must not / should not &nbsp;|&nbsp; 7. could &nbsp;|&nbsp; 8. would &nbsp;|&nbsp; 9. should / ought to &nbsp;|&nbsp; 10. must (logical deduction: "must have left")
+        <br><br><em>Note on Q10: "Must have" is used for confident deduction about a past situation based on evidence — a nuance many students confuse with obligation. "May have" or "might have" are acceptable only if weaker possibility (not deduction) is intended, but context ("they are not in his bag") implies near-certainty.</em>
+      </div>
+
+      <!-- Part II -->
+      <p style="font-size:0.85rem;font-weight:700;margin:1.5rem 0 0.5rem;">Part II — Scenario-Based Usage <span style="font-weight:400;color:var(--rule-dark);font-size:0.8rem;">[10 marks — 2 marks each]</span></p>
+      <p class="q-intro">Read each scenario carefully. Write <strong>one complete sentence</strong> using an appropriate modal verb to respond to the situation. State the modal and its function in brackets after your sentence.</p>
+
+      <ol class="question-list">
+        <li class="question-item">
+          <span class="q-text"><strong>Scenario:</strong> Your younger sibling is about to touch a live electrical wire. You want to warn them urgently.</span>
+          <div class="answer-lines"><div class="answer-line"></div><div class="answer-line"></div></div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Answer</button>
+          <div class="answer-box">
+            <strong>Model Answer</strong>
+            You <u>must not</u> touch that wire — it could electrocute you! [must not — strong prohibition / warning]
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-text"><strong>Scenario:</strong> A friend is struggling to choose between two career paths and asks for your opinion.</span>
+          <div class="answer-lines"><div class="answer-line"></div><div class="answer-line"></div></div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Answer</button>
+          <div class="answer-box">
+            <strong>Model Answer</strong>
+            You <u>should</u> consider which career aligns with your long-term goals before making a final decision. [should — advice]
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-text"><strong>Scenario:</strong> You want to politely ask your professor whether you may submit an assignment one day late.</span>
+          <div class="answer-lines"><div class="answer-line"></div><div class="answer-line"></div></div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Answer</button>
+          <div class="answer-box">
+            <strong>Model Answer</strong>
+            <u>Could</u> I possibly submit the assignment by tomorrow morning, Professor? [could — polite request for permission]
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-text"><strong>Scenario:</strong> There is a 40% chance of a storm on the day of the university picnic. You are advising the event committee.</span>
+          <div class="answer-lines"><div class="answer-line"></div><div class="answer-line"></div></div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Answer</button>
+          <div class="answer-box">
+            <strong>Model Answer</strong>
+            It <u>might</u> storm on the day of the picnic, so the committee should prepare an indoor contingency plan. [might — uncertainty / remote possibility]
+          </div>
+        </li>
+        <li class="question-item">
+          <span class="q-text"><strong>Scenario:</strong> You notice that a classmate, who is always punctual, has not attended three consecutive lectures. You suspect something serious has happened. <span class="tricky-badge">★</span></span>
+          <div class="answer-lines"><div class="answer-line"></div><div class="answer-line"></div></div>
+          <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Answer</button>
+          <div class="answer-box">
+            <strong>Model Answer</strong>
+            Something serious <u>must have happened</u> to her — she has never missed class before. [must have + past participle — strong deduction about a past situation based on evidence]
+            <br><br><em>This question tests the modal perfect — one of the most commonly confused structures at this level. "Must have happened" expresses logical deduction, not obligation.</em>
+          </div>
+        </li>
+      </ol>
+
+      <!-- Extra Q — Section E -->
+      <div class="extra-question">
+        <div class="extra-label">★ Additional Question (Suggested)</div>
+        <p style="font-size:0.86rem;line-height:1.6;margin-bottom:0.5rem;"><strong>Q(Extra).</strong> Explain in your own words the difference between <em>must</em> and <em>have to</em> with reference to obligation. Give one original example sentence for each to illustrate the difference.</p>
+        <button class="toggle-btn" onclick="toggleAnswer(this)"><span class="toggle-icon">▶</span> Show Guideline</button>
+        <div class="answer-box">
+          <strong>Guideline</strong>
+          <em>Must</em> implies internal or moral obligation — the speaker personally feels something is necessary. Example: "I must stop procrastinating." (Self-imposed)
+          <br><em>Have to</em> implies external obligation imposed by rules, authority, or circumstances. Example: "I have to wear a lab coat in the chemistry lab." (University rule)
+          <br>This distinction is subtle and frequently tested at intermediate-advanced levels; it requires students to think conceptually rather than mechanically.
+        </div>
+      </div>
+    </div>
+
+    <!-- ───────────── ANSWER KEY ───────────── -->
+    <div class="answer-key-header">
+      <h2>— Answer Key (Summary) —</h2>
+      <p>For examiner use. Detailed answers appear within each question above. Click "Show Answer" under any question to view the full model answer.</p>
+    </div>
+
+    <div class="show-all-wrap">
+      <button class="show-all-btn" id="showAllBtn" onclick="toggleAll()">▼ Reveal All Answers</button>
+    </div>
+
+    <table class="marks-table" style="margin-top:1rem">
+      <tr><th>Section</th><th>Key Points</th></tr>
+      <tr><td class="section-name">A</td><td style="text-align:left;font-size:0.8rem">Digital divide; urban vs rural Pakistan; conditions for e-learning success; vocabulary: "pedagogy," "democratise knowledge"; tone: analytical/cautious; inference; rhetorical analysis.</td></tr>
+      <tr><td class="section-name">B</td><td style="text-align:left;font-size:0.8rem">Title reflects dual nature of social media; summary ~95 words covering: transformation, costs (mental health, misinformation), and multi-pronged solution. Must be in student's own words.</td></tr>
+      <tr><td class="section-name">C</td><td style="text-align:left;font-size:0.8rem">Key answers: had submitted, had been working, rains, has announced, reviews, will have replaced, was arriving, has not finished, are playing, had won. Error corrections focus on present perfect vs simple past; past perfect continuous; future perfect. Tricky: Q10 (had won) and Q4 error correction (double error).</td></tr>
+      <tr><td class="section-name">D</td><td style="text-align:left;font-size:0.8rem">Key passive conversions: present perfect passive, past continuous passive, future passive, past perfect passive, modal passive. Tricky: "nobody" → passive (never been climbed by anyone); impersonal "It is believed that..." conversion.</td></tr>
+      <tr><td class="section-name">E</td><td style="text-align:left;font-size:0.8rem">Fill blanks: must, can, might, may/could, need not, must not, could, would, should, must. Scenarios: prohibition (must not), advice (should), polite permission (could), possibility (might), past deduction (must have happened).</td></tr>
+    </table>
+
+  </div>
+
+  <div class="exam-footer">
+    Mohammed Ali Jinnah University &nbsp;·&nbsp; ENG-101 Mid-Term Examination &nbsp;·&nbsp; Strictly Confidential
+    <br>This paper is intended for examination use only. Reproduction or distribution is prohibited.
+  </div>
+
+</div>
+
+<script>
+  function toggleAnswer(btn) {
+    const box = btn.nextElementSibling;
+    const isVisible = box.classList.contains('visible');
+    box.classList.toggle('visible', !isVisible);
+    btn.classList.toggle('open', !isVisible);
+    btn.innerHTML = (isVisible ? '<span class="toggle-icon">▶</span> Show Answer' : '<span class="toggle-icon">▶</span> Hide Answer');
+  }
+
+  function toggleAll() {
+    const btn = document.getElementById('showAllBtn');
+    const allBoxes = document.querySelectorAll('.answer-box');
+    const allToggles = document.querySelectorAll('.toggle-btn');
+    const anyHidden = [...allBoxes].some(b => !b.classList.contains('visible'));
+
+    allBoxes.forEach(box => box.classList.toggle('visible', anyHidden));
+    allToggles.forEach(t => {
+      t.classList.toggle('open', anyHidden);
+      t.innerHTML = (anyHidden ? '<span class="toggle-icon">▶</span> Hide Answer' : '<span class="toggle-icon">▶</span> Show Answer');
+    });
+
+    btn.textContent = anyHidden ? '▲ Hide All Answers' : '▼ Reveal All Answers';
+  }
+</script>
+</body>
+</html>
